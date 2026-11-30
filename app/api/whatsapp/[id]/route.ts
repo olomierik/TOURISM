@@ -62,14 +62,40 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
 
   if (!UUID.test(id)) return redirect(home);
 
+  const userAgent = request.headers.get('user-agent') ?? '';
+  const referer = request.headers.get('referer');
+  const visitor =
+    userAgent && !BOT_UA.test(userAgent) ? visitorHash(clientIp(request), userAgent) : null;
+
+  // The listing, the visitor check and the message strings in one round trip.
+  // They were four sequential awaits, each a hop from the function (Ohio) to
+  // the database (Ireland), and this route took 1.3-2.9 s per click on 30
+  // November — billed function time for a redirect. The visitor check is asked
+  // before we know the listing exists; for a bad id that is one wasted count,
+  // which is cheaper than the extra round trip on every good one.
   const admin = createAdminClient();
-  const { data: business } = await admin
-    .from('businesses')
-    .select('id, slug, name, whatsapp, phone, country_code, is_demo')
-    .eq('id', id)
-    .eq('status', 'approved')
-    .is('deleted_at', null)
-    .maybeSingle();
+  const [{ data: business }, seenResult, t, tBusiness] = await Promise.all([
+    admin
+      .from('businesses')
+      .select('id, slug, name, whatsapp, phone, country_code, is_demo')
+      .eq('id', id)
+      .eq('status', 'approved')
+      .is('deleted_at', null)
+      .maybeSingle(),
+    // Was this visitor actually on the site today? See migration 073: the
+    // agent blocklist alone let through 839 "chats" in 30 days against 246
+    // page views, 787 of them from identities that loaded no page at all.
+    // A single row is enough, so ask for one and nothing from it.
+    visitor
+      ? admin
+          .from('page_views')
+          .select('id', { count: 'exact', head: true })
+          .eq('visitor_hash', visitor)
+          .gte('created_at', new Date(Date.now() - 864e5).toISOString())
+      : Promise.resolve(null),
+    getTranslations({ locale, namespace: 'whatsappChat' }),
+    getTranslations({ locale, namespace: 'business' }),
+  ]);
   if (!business) return redirect(home);
 
   const listing = `${siteUrl}${getPathname({ href: { pathname: '/business/[slug]', params: { slug: business.slug } }, locale })}`;
@@ -80,8 +106,6 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
 
   // The message. An enquiry reference is only quoted when this operator really
   // received that enquiry; a package title only when the package is theirs.
-  const t = await getTranslations({ locale, namespace: 'whatsappChat' });
-  const tBusiness = await getTranslations({ locale, namespace: 'business' });
   let message = tBusiness('whatsappMessage');
   let leadId: string | null = null;
 
@@ -116,22 +140,10 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const target = whatsappLink(number, message);
   if (!target) return redirect(listing);
 
-  const userAgent = request.headers.get('user-agent') ?? '';
-  const referer = request.headers.get('referer');
-  if (userAgent && !BOT_UA.test(userAgent)) {
-    const visitor = visitorHash(clientIp(request), userAgent);
+  if (visitor) {
     try {
-      // Was this visitor actually on the site today? See migration 073: the
-      // agent blocklist alone let through 839 "chats" in 30 days against 246
-      // page views, 787 of them from identities that loaded no page at all.
-      // A single row is enough, so ask for one and nothing from it.
-      const { count: seen } = await admin
-        .from('page_views')
-        .select('id', { count: 'exact', head: true })
-        .eq('visitor_hash', visitor)
-        .gte('created_at', new Date(Date.now() - 864e5).toISOString());
-
-      const visited = (seen ?? 0) > 0;
+      // The page-view check ran with the listing lookup above.
+      const visited = (seenResult?.count ?? 0) > 0;
       const sameOrigin = sameOriginReferrer(referer, siteUrl);
 
       if (visited && sameOrigin) {

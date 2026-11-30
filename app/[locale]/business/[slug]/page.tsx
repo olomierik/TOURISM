@@ -172,6 +172,7 @@ export default async function BusinessPage({ params }: { params: Promise<Params>
     commentRows,
     travelerPhotos,
     facts,
+    guideProfile,
   ] = await Promise.all([
       getPackagesForBusiness(business.id, locale),
       getCategories(locale),
@@ -231,9 +232,12 @@ export default async function BusinessPage({ params }: { params: Promise<Params>
       // here rather than inside the component so the page stays static: the
       // component takes rows and renders them.
       getOperatorFacts(business.id),
+      // A local tour guide's profile (migration 098), when this listing is one.
+      // In the same batch rather than awaited after it: a separate await was one
+      // more Ohio-to-Ireland round trip on every listing render, and listing
+      // renders are most of the function time Netlify bills.
+      getGuideProfileFor(business.id),
     ]);
-  // A local tour guide's profile (migration 098), when this listing is one.
-  const guideProfile = await getGuideProfileFor(business.id);
 
   // The operator states the currency, so the listing prints what they actually
   // charge in rather than a converted guess that is wrong the day after render.

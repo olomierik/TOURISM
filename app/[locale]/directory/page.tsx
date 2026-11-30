@@ -140,19 +140,41 @@ export default async function DirectoryPage({
   // one-click way out below the count).
   const effectiveCountry = countryCode ?? intent?.code;
   const effectiveQ = intent ? intent.rest || undefined : q;
+  const searchCountry =
+    effectiveCountry && /^[A-Za-z]{2}$/.test(effectiveCountry)
+      ? effectiveCountry.toUpperCase()
+      : undefined;
 
-  const [categories, destinations, countries, regionGroups, facets, t, tNav, tMap, tBusiness] =
-    await Promise.all([
-      getCategories(locale),
-      getDestinations(locale),
-      getCountriesWithBusinessCounts(),
-      getRegionsByCountry(),
-      getFacetCounts(),
-      getTranslations('directory'),
-      getTranslations('nav'),
-      getTranslations('map'),
-      getTranslations('business'),
-    ]);
+  // Everything that depends only on the URL is asked for at once. The visibility
+  // tier and the trip-tag counts used to be awaited on their own, before and
+  // after the search, and each wait is a round trip from the function (Ohio) to
+  // the database (Ireland) that Netlify bills by the millisecond: this page took
+  // 2.3-2.9 s per render on 30 November, the slowest on the site.
+  const [
+    categories,
+    destinations,
+    countries,
+    regionGroups,
+    facets,
+    defaultTier,
+    tagCounts,
+    t,
+    tNav,
+    tMap,
+    tBusiness,
+  ] = await Promise.all([
+    getCategories(locale),
+    getDestinations(locale),
+    getCountriesWithBusinessCounts(),
+    getRegionsByCountry(),
+    getFacetCounts(),
+    getDirectoryDefaultTier(),
+    getTripTagCounts(searchCountry),
+    getTranslations('directory'),
+    getTranslations('nav'),
+    getTranslations('map'),
+    getTranslations('business'),
+  ]);
 
   // Slugs come from the URL; ids go to the query. An unknown slug simply yields
   // no filter rather than an error, so a stale bookmark degrades to a wider
@@ -200,8 +222,8 @@ export default async function DirectoryPage({
   // Dropped entirely when the visitor typed a search term: someone who types an
   // operator's name must find them whether or not anybody has claimed the
   // listing, or the directory is lying about what it holds. `?all=1` drops it
-  // too, which is the button below asking for everything.
-  const defaultTier = await getDirectoryDefaultTier();
+  // too, which is the button below asking for everything. (`defaultTier` is
+  // fetched with everything else at the top.)
   //
   // Also dropped for an activity or a register. Both facts come from the
   // operator registers import, so nearly every operator that carries them is
@@ -215,10 +237,7 @@ export default async function DirectoryPage({
   const searchArgs: Parameters<typeof searchBusinesses>[1] = {
     q: effectiveQ,
     tier,
-    countryCode:
-      effectiveCountry && /^[A-Za-z]{2}$/.test(effectiveCountry)
-        ? effectiveCountry.toUpperCase()
-        : undefined,
+    countryCode: searchCountry,
     regionId: region?.id,
     categoryId: category?.id,
     destinationId: destination?.id,
@@ -265,7 +284,6 @@ export default async function DirectoryPage({
       widened = true;
     }
   }
-  const tagCounts = await getTripTagCounts(searchArgs.countryCode);
 
   // Past the last page: back to the first page of the same search, rather than
   // an empty page that looks like the search found nothing.
