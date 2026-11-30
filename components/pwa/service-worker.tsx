@@ -3,7 +3,11 @@
 import { useEffect } from 'react';
 import { SerwistProvider } from '@serwist/turbopack/react';
 
-const SW_URL = '/serwist/sw.js';
+// A static file built by scripts/build-sw.mjs after `next build`. It used to be
+// /serwist/sw.js, a route that failed with a 500 on every request in
+// production. RemoveWorker's `includes` still matches registrations of that old
+// address, and registering this one replaces it (same scope).
+const SW_URL = '/sw.js';
 
 /**
  * Whether this page may run the offline worker. Never in development (a
