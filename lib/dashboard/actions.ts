@@ -295,6 +295,25 @@ export async function updateBusiness(
   const categoryIds = formData.getAll('categoryIds').map(String).filter(Boolean);
   const destinationIds = formData.getAll('destinationIds').map(String).filter(Boolean);
 
+  // The primary category, read before the rows are replaced. The replace used
+  // to insert every category without it, so the first save on any listing wiped
+  // the primary that the import had set — and the category pages rank a lodge
+  // that also runs game drives apart from a tour operator by it (see
+  // demoteSafariOperators in lib/queries/businesses.ts). It is kept while still
+  // ticked; a single category is primary by definition; several with no prior
+  // primary record none, rather than guess from the order of the checkboxes.
+  const { data: primaryRow } = await supabase
+    .from('business_categories')
+    .select('category_id')
+    .eq('business_id', businessId)
+    .eq('is_primary', true)
+    .maybeSingle();
+  const primaryCategory = categoryIds.includes(primaryRow?.category_id ?? '')
+    ? primaryRow!.category_id
+    : categoryIds.length === 1
+      ? categoryIds[0]
+      : null;
+
   // Replace rather than merge: the form submits the complete intended set, so an
   // unchecked box has to remove the row it used to represent.
   const [{ error: catDelErr }, { error: destDelErr }] = await Promise.all([
@@ -309,7 +328,11 @@ export async function updateBusiness(
 
   if (categoryIds.length) {
     const { error } = await supabase.from('business_categories').insert(
-      categoryIds.map((category_id) => ({ business_id: businessId, category_id })),
+      categoryIds.map((category_id) => ({
+        business_id: businessId,
+        category_id,
+        is_primary: category_id === primaryCategory,
+      })),
     );
     if (error) {
       console.error('[dashboard] category link failed', error.message);
