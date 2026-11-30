@@ -105,6 +105,7 @@ const nextConfig: NextConfig = {
     // Hand-written page supplements (lib/content/supplements.ts), read when a
     // combination page or a guide renders — at build, and again whenever it is
     // revalidated inside a function.
+    '/\\[locale\\]/\\[category\\]': ['./content/supplements/**/*'],
     '/\\[locale\\]/\\[category\\]/\\[destination\\]': ['./content/supplements/**/*'],
     '/\\[locale\\]/guides/*': ['./content/supplements/**/*'],
     '/sitemap/*': ['./content/blog/**/*'],
