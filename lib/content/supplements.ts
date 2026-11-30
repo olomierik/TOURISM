@@ -37,7 +37,7 @@ export type Supplement = {
   body: string;
 };
 
-export type SupplementKind = 'combos' | 'guides';
+export type SupplementKind = 'categories' | 'combos' | 'guides';
 
 const ROOT = path.join(process.cwd(), 'content', 'supplements');
 const SEGMENT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

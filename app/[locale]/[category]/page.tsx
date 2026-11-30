@@ -17,6 +17,8 @@ import { searchBusinesses } from '@/lib/queries/businesses';
 import { BusinessCard } from '@/components/cards/business-card';
 import { Breadcrumbs } from '@/components/layout/breadcrumbs';
 import { EndBand } from '@/components/home/sections';
+import { getSupplement } from '@/lib/content/supplements';
+import { PostBody } from '@/components/blog/post-parts';
 
 type Params = { locale: Locale; category: string };
 
@@ -92,13 +94,19 @@ export default async function CategoryPage({
   // 404s on its own if that is not valid either.
   if (!category) notFound();
 
-  const [{ items, total }, destinations, counts, tNav, tCommon] = await Promise.all([
+  const [{ items, total }, destinations, counts, tNav, tCommon, tDir] = await Promise.all([
     searchBusinesses(locale, { categoryId: category.id, perPage: 12 }),
     getDestinations(locale),
     getCategoryDestinationCounts(category.id),
     getTranslations('nav'),
     getTranslations('common'),
+    getTranslations('directory'),
   ]);
+
+  // Hand-written copy for this category in this locale, when there is any
+  // (lib/content/supplements.ts). Keyed by the category's stable key, so the
+  // file name does not change with the translated URL.
+  const supplement = getSupplement('categories', category.key, locale);
 
   // Only destinations that actually have a listing in this category, so the
   // internal links never lead to an empty page. One query for all of them
@@ -148,6 +156,9 @@ export default async function CategoryPage({
         <p className="mt-2 text-sm text-muted-foreground">
           {tCommon('results', { count: total })}
         </p>
+        {supplement?.lead && (
+          <p className="mt-4 max-w-[48rem] text-lg leading-relaxed">{supplement.lead}</p>
+        )}
       </header>
 
       {withListings.length > 0 && (
@@ -186,6 +197,19 @@ export default async function CategoryPage({
           <p className="text-muted-foreground">{tCommon('results', { count: 0 })}</p>
         )}
       </section>
+
+      {supplement?.body && (
+        <div className="container-page pb-section">
+          <div className="mx-auto max-w-[42rem]">
+            <PostBody body={supplement.body} showNotes={false} />
+            {supplement.checked && (
+              <p className="mt-8 text-caption text-muted-foreground">
+                {tDir('supplementChecked', { date: new Date(`${supplement.checked}T00:00:00Z`) })}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
 
       <EndBand />
     </>
