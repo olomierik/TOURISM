@@ -47,24 +47,35 @@ export async function generateMetadata({
   const category = await getCategoryBySlug(slug, locale);
   if (!category) return {};
 
-  const { total } = await searchBusinesses(locale, {
-    categoryId: category.id,
-    perPage: 1,
-  });
+  const [{ total }, t] = await Promise.all([
+    searchBusinesses(locale, {
+      categoryId: category.id,
+      perPage: 1,
+    }),
+    getTranslations({ locale, namespace: 'directory' }),
+  ]);
 
+  // The title was the bare category name — "Safaris & Tour Operators",
+  // "Restaurants & Food Experiences" — with no place in it, on the pages built
+  // to win "tanzania safari tour operator" (154 impressions, position 71.5),
+  // "best restaurants in tanzania" (position 2.8, no clicks) and "car rental
+  // tanzania" (Search Console, 1-28 Nov 2026). A search result has to say where.
+  //
+  // The description was the one-line summary alone ("Game drives, fly-in camps
+  // and multi-day circuits."). It keeps that line and adds what a searcher
+  // cannot tell from it: how many listings, and in which four countries.
+  const title = t('categoryTitle', { name: category.name });
   return {
-    title: category.name,
-    description:
-      category.summary ??
-      // Named the country until the directory covered four of them. The count
-      // is the useful half anyway — "127 listed" tells a searcher more about
-      // whether this page is worth opening than the geography does.
-      `${category.name} — ${total} listed across East Africa.`,
+    title,
+    description: t('categoryMeta', {
+      summary: category.summary ? `${category.summary.trim().replace(/[.!?]?$/, '.')} ` : '',
+      count: total,
+    }),
     alternates: localeAlternatesForSegment(
       await getCategorySlugs(category.id),
       locale,
     ),
-    openGraph: { type: 'website', title: category.name },
+    openGraph: { type: 'website', title },
   };
 }
 
