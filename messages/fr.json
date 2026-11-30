@@ -527,6 +527,7 @@
     "comboMetaHotels": "{count, plural, =0 {Aucun hébergement pour l'instant} one {# hébergement} other {# hébergements}} à {destination} : hôtels, lodges, camps et maisons d'hôtes, avec emplacement et coordonnées. Réservez en direct, sans frais.",
     "categoryTitle": "{name} en Tanzanie et en Afrique de l'Est",
     "categoryMeta": "{summary}{count, plural, one {# adresse} other {# adresses}} en Tanzanie, au Kenya, en Ouganda et au Rwanda, avec emplacement et coordonnées.",
+    "supplementChecked": "Informations et adresses vérifiées le {date, date, long}.",
     "allTrips": "Tous les voyages",
     "visibility": {
       "showingCurated": "Affichage des opérateurs revendiqués ou décrits par nos soins.",

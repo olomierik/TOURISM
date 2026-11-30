@@ -13,6 +13,11 @@ const handleI18n = createMiddleware(routing);
 const LEGACY_REDIRECTS: Record<string, string> = {
   '/month': '/when-to-go',
   '/sitemap-index': '/sitemap.xml',
+  // Merged into the guide Google already ranks for "tanzania safari cost"
+  // (445 impressions in November, where the post had almost none). Two pages
+  // answering one search split its signals; the post's per-park table and
+  // operator prices now live in content/supplements/guides/.
+  '/blog/tanzania-safari-cost-2027': '/guides/tanzania-safari-cost',
 };
 
 const PARKED_PREFIX = new RegExp(`^/(${parkedLocales.join('|')})(/.*)?$`);

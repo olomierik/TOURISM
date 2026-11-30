@@ -532,6 +532,7 @@
     "comboMetaHotels": "{count, plural, =0 {No places to stay listed yet} one {# place to stay} other {# places to stay}} in {destination}: hotels, lodges, camps and guesthouses, with location and contact details. Book direct, no booking fees.",
     "categoryTitle": "{name} in Tanzania & East Africa",
     "categoryMeta": "{summary}{count, plural, one {# listing} other {# listings}} across Tanzania, Kenya, Uganda and Rwanda, with location and contact details.",
+    "supplementChecked": "Facts and listings checked on {date, date, long}.",
     "allTrips": "All trips",
     "visibility": {
       "showingCurated": "Showing operators that have been claimed or written up.",

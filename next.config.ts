@@ -102,6 +102,11 @@ const nextConfig: NextConfig = {
     '/\\[locale\\]/authors/*': ['./content/blog/**/*'],
     '/\\[locale\\]/blog': ['./content/blog/**/*'],
     '/blog/rss.xml': ['./content/blog/**/*'],
+    // Hand-written page supplements (lib/content/supplements.ts), read when a
+    // combination page or a guide renders — at build, and again whenever it is
+    // revalidated inside a function.
+    '/\\[locale\\]/\\[category\\]/\\[destination\\]': ['./content/supplements/**/*'],
+    '/\\[locale\\]/guides/*': ['./content/supplements/**/*'],
     '/sitemap/*': ['./content/blog/**/*'],
   },
   // The offline worker must never be served stale from an HTTP cache, or a

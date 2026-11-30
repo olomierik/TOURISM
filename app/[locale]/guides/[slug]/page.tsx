@@ -25,6 +25,7 @@ import { Badge } from '@/components/ui/badge';
 import { EndBand } from '@/components/home/sections';
 import { AdSlot } from '@/components/ads/ad-slot';
 import { PageView } from '@/components/analytics/page-view';
+import { getSupplement } from '@/lib/content/supplements';
 
 type Params = { locale: Locale; slug: string };
 
@@ -155,8 +156,17 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
 
   // §7.12: the article splits after its second H2 for the inline quote card,
   // and grows a table of contents at four headings or more.
-  const [bodyBefore, bodyAfter] = guide.body ? splitAfterSecondH2(guide.body) : ['', ''];
-  const toc = guide.body ? headings(guide.body) : [];
+  //
+  // Hand-written sections kept in the repository rather than the guides table
+  // (lib/content/supplements.ts) are appended to the body, so they share its
+  // styling, its table of contents and its inline quote card. The safari-cost
+  // guide carries the per-park cost bands and the operators' published tour
+  // prices that used to live in a separate blog post competing with it for
+  // the same search.
+  const supplement = getSupplement('guides', slug, locale);
+  const body = [guide.body, supplement?.body].filter(Boolean).join('\n\n') || null;
+  const [bodyBefore, bodyAfter] = body ? splitAfterSecondH2(body) : ['', ''];
+  const toc = body ? headings(body) : [];
 
   // Every country's destinations; the field is searchable.
   const quoteDestinations = destinations
@@ -283,7 +293,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
                 </details>
               )}
 
-              {guide.body && (
+              {body && (
                 <div
                   className="mt-10 space-y-6 leading-relaxed
                     [&_h2]:mt-12 [&_h2]:text-2xl [&_h2]:font-semibold
