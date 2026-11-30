@@ -1,6 +1,49 @@
-import * as Icons from 'lucide-react';
+import {
+  BedDouble,
+  Binoculars,
+  BookOpen,
+  Car,
+  Compass,
+  ImageOff,
+  MapPin,
+  Mountain,
+  Route,
+  UtensilsCrossed,
+  type LucideIcon,
+} from 'lucide-react';
 
 import { cn } from '@/lib/utils';
+
+/**
+ * Every icon a fallback can show, by the name stored on `categories.icon` or
+ * passed by a caller.
+ *
+ * This was `import * as Icons from 'lucide-react'` and a lookup by name, which
+ * is the one import shape the bundler cannot tree-shake: every page with a card
+ * shipped the whole icon set to the browser — a 737 KB chunk, 166 KB over the
+ * wire, for the ten icons below (measured 30 November 2026, when it was 13% of
+ * the site's bandwidth and bandwidth was billed at 20 credits a GB).
+ *
+ * The cost of an explicit list is that a category given a new icon name needs
+ * that name added here; until it is, the category shows ImageOff, never an
+ * error. The six category icons are the ones supabase/seed/taxonomy.mjs
+ * writes, and nothing in the admin edits them.
+ */
+// No prototype, so a stored name such as "constructor" finds nothing and falls
+// back rather than resolving to an Object built-in.
+const FALLBACK_ICONS: Readonly<Record<string, LucideIcon | undefined>> = Object.freeze(
+  Object.assign(Object.create(null), {
+    BedDouble,
+    Binoculars,
+    BookOpen,
+    Car,
+    Compass,
+    MapPin,
+    Mountain,
+    Route,
+    UtensilsCrossed,
+  }),
+);
 
 /**
  * The one thing shown where a photograph is missing — design.md §5.1.2.
@@ -94,8 +137,7 @@ export function MediaFallback({
   size?: MediaFallbackSize;
   pattern?: boolean;
 }) {
-  const Icon =
-    (icon && (Icons as unknown as Record<string, typeof Icons.Image>)[icon]) || Icons.ImageOff;
+  const Icon = (icon && FALLBACK_ICONS[icon]) || ImageOff;
 
   return (
     <div

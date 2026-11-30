@@ -521,6 +521,23 @@ export async function searchBusinesses(
   let tierRelaxed = false;
   let tierWouldShow: number | undefined;
   let totalWithoutTier: number | undefined;
+
+  // The live boosts do not depend on the tier, so they are asked for now and
+  // awaited below, in the same round trip as the probe instead of the one
+  // after it. Each sequential wait here is a transatlantic hop (the functions
+  // run in Ohio, the database in Ireland) billed as function time. See the
+  // comment on `boosts` below for what they do.
+  const boostsPromise =
+    filters.boosts !== false && page === 1
+      ? getLiveBoosts({
+          destinationId: filters.destinationId,
+          categoryId: filters.categoryId,
+        })
+      : Promise.resolve([] as Awaited<ReturnType<typeof getLiveBoosts>>);
+  // Never an unhandled rejection while the probe is being awaited; the real
+  // await below still sees any error.
+  boostsPromise.catch(() => {});
+
   if (requestedTier && requestedTier !== 'all') {
     // Two head counts, run together: the same filters with the tier on, and
     // with it off. The first decides whether the tier survives; the second is
@@ -568,13 +585,7 @@ export async function searchBusinesses(
   // nothing they displace leaves the directory, and page two onward is
   // untouched — so the sort the reader chose still governs the body of every
   // result set.
-  const boosts =
-    filters.boosts !== false && page === 1
-      ? await getLiveBoosts({
-          destinationId: filters.destinationId,
-          categoryId: filters.categoryId,
-        })
-      : [];
+  const boosts = await boostsPromise;
 
   // Two boosted passes. Scoped boosts (one destination, one category) are
   // pinned only where the page's own filters already find them. Unscoped
