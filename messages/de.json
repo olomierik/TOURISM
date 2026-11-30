@@ -527,6 +527,7 @@
     "comboMetaHotels": "{count, plural, =0 {Noch keine Unterkünfte} one {# Unterkunft} other {# Unterkünfte}} in {destination}: Hotels, Lodges, Camps und Gästehäuser, mit Lage und Kontaktdaten. Direkt buchen, ohne Buchungsgebühren.",
     "categoryTitle": "{name} in Tansania & Ostafrika",
     "categoryMeta": "{summary}{count, plural, one {# Eintrag} other {# Einträge}} in Tansania, Kenia, Uganda und Ruanda, mit Lage und Kontaktdaten.",
+    "supplementChecked": "Angaben und Einträge geprüft am {date, date, long}.",
     "allTrips": "Alle Reisen",
     "visibility": {
       "showingCurated": "Angezeigt werden Anbieter, die beansprucht oder redaktionell erfasst wurden.",

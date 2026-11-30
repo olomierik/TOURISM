@@ -9,7 +9,7 @@ relatedDestinations: [serengeti, ngorongoro, tarangire-national-park, lake-manya
 relatedPackages: [4-day-serengeti-safari-601d37, 7-day-tailored-northern-circuit-safari-2ef33e, 2-day-tarangire-safari-1ca66e]
 locale: en
 reviewed: true
-published: true
+published: false
 ---
 
 The short answer: a private mid-range safari in northern Tanzania runs at roughly **US$230–470 per person per day**, and a large share of that is government fees that no operator can discount.

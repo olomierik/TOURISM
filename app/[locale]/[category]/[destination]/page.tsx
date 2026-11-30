@@ -25,6 +25,8 @@ import { GuideCard } from '@/components/cards/guide-card';
 import { PlanningBrief } from '@/components/destination/planning-brief';
 import { ThingsToDo } from '@/components/destination/things-to-do';
 import { prerenderLocales } from '@/lib/prerender';
+import { getSupplement } from '@/lib/content/supplements';
+import { PostBody } from '@/components/blog/post-parts';
 
 type Params = { locale: Locale; category: string; destination: string };
 
@@ -201,6 +203,9 @@ export default async function ComboPage({ params }: { params: Promise<Params> })
     category.comboHeading?.replace('{destination}', destination.name) ??
     `${category.name} — ${destination.name}`;
 
+  // Hand-written copy for this pair, when there is any (lib/content/supplements.ts).
+  const supplement = getSupplement('combos', `${category.key}/${p.destination}`, p.locale);
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -242,6 +247,9 @@ export default async function ComboPage({ params }: { params: Promise<Params> })
           {t('showing', { count: results.total })}
           {destination.summary ? ` · ${destination.summary}` : ''}
         </p>
+        {supplement?.lead && (
+          <p className="mt-4 max-w-[48rem] text-lg leading-relaxed">{supplement.lead}</p>
+        )}
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {results.items.map((b) => (
@@ -249,6 +257,22 @@ export default async function ComboPage({ params }: { params: Promise<Params> })
           ))}
         </div>
       </div>
+
+      {/* The written half of the page, below the listings it explains: a
+          reader who came for the list gets it first, and one who came to
+          decide where to stay finds the answer before the generic widgets. */}
+      {supplement?.body && (
+        <div className="container-page pb-section">
+          <div className="mx-auto max-w-[42rem]">
+            <PostBody body={supplement.body} showNotes={false} />
+            {supplement.checked && (
+              <p className="mt-8 text-caption text-muted-foreground">
+                {t('supplementChecked', { date: new Date(`${supplement.checked}T00:00:00Z`) })}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* The actual things to do, above the operators. A page with this title
           should answer it before it starts selling. */}

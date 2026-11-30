@@ -12,7 +12,7 @@ Rules that apply to every item:
 
 Assets to point to once they're published (they're drafts in PR #145):
 - the Safari Price Index: `/safari-price-index`
-- the cost guide: `/blog/tanzania-safari-cost-2027`
+- the cost guide: `/guides/tanzania-safari-cost` (the blog post was merged into it on 30 Nov 2026)
 
 Pitch them only after Erick has approved and published them.
 

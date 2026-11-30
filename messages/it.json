@@ -527,6 +527,7 @@
     "comboMetaHotels": "{count, plural, =0 {Nessun alloggio per ora} one {# alloggio} other {# alloggi}} a {destination}: hotel, lodge, campi tendati e guesthouse, con posizione e contatti. Prenota direttamente, senza commissioni.",
     "categoryTitle": "{name} in Tanzania e Africa orientale",
     "categoryMeta": "{summary}{count, plural, one {# scheda} other {# schede}} in Tanzania, Kenya, Uganda e Ruanda, con posizione e contatti.",
+    "supplementChecked": "Informazioni e schede verificate il {date, date, long}.",
     "allTrips": "Tutti i viaggi",
     "visibility": {
       "showingCurated": "Vengono mostrati gli operatori rivendicati o descritti da noi.",
