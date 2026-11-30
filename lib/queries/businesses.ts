@@ -1430,7 +1430,7 @@ export const getBusinessCardsByIds = cache(async (ids: string[], locale: Locale)
  * There are six categories and five locales, so the cache has at most thirty
  * entries and the build asks thirty times instead of once per page. `revalidate`
  * is long because the row is a browsing aid: a newly approved operator joining
- * it an hour late costs nothing, and the `businesses` tag lets an approval
+ * it a day late costs nothing, and the `businesses` tag lets an approval
  * revalidate it immediately when that matters.
  *
  * unstable_cache rather than React `cache`: React's is per-request, which
@@ -1461,7 +1461,11 @@ const fetchSimilarBusinesses = unstable_cache(
   async (locale: Locale, categoryId: string | undefined): Promise<DirectoryResult> =>
     searchBusinesses(locale, { categoryId, perPage: 4, boosts: false }),
   ['similar-businesses'],
-  { tags: ['businesses'], revalidate: 3600 },
+  // A day, matching REVALIDATE_SECONDS in lib/supabase/public.ts. A shorter
+  // window here becomes the window of every listing page that renders the row:
+  // at 3600 each listing was rebuilt hourly for crawlers even after the public
+  // client moved to a day.
+  { tags: ['businesses'], revalidate: 86_400 },
 );
 
 export function getSimilarBusinesses(

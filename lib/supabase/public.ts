@@ -24,8 +24,26 @@ import { fetchRetryingTimeouts, retryInit } from './retry';
  * The cost is that a change made outside the app — a seed script, a row
  * edited in the database — takes up to an hour to show instead of five
  * minutes. A deploy clears everything.
+ *
+ * ---
+ *
+ * A day, since 30 November 2026, and for the same reason one step further.
+ *
+ * Netlify bills each rebuild as function compute (10 credits per GB-hour,
+ * waiting on the database included), and compute was ~63% of the 6.3K credits
+ * the team burned between 6 and 30 November, before the site was paused for
+ * running out. Almost none of that traffic is people: crawlers walk the whole
+ * site in all four live locales, and with an hour's window every page they reach after
+ * the hour is rebuilt for them — Googlebot, Bingbot, GPTBot and the rest each
+ * triggering their own rebuild of the same page on the same day.
+ *
+ * At a day, a page is rebuilt at most once a day however many bots ask for it.
+ * Edits made in the app still show at once (revalidatePath/revalidateTag);
+ * only out-of-band edits wait longer, and a deploy still clears everything.
+ * Anything this window caps — `unstable_cache` revalidates on these pages —
+ * must not be shorter, or it drags the whole page back to its own window.
  */
-const REVALIDATE_SECONDS = 3600;
+const REVALIDATE_SECONDS = 86_400;
 
 function emptyPostgrestResponse(): Response {
   return new Response(JSON.stringify([]), {

@@ -47,3 +47,7 @@ herbert2512-*.jpg
 # Scraper working files: Apify datasets and the backfill plan.
 .cache/
 .links-applied.json
+
+# Offline worker, built by scripts/build-sw.mjs after next build
+/public/sw.js
+/public/sw.js.map

@@ -1,7 +1,8 @@
 /// <reference lib="webworker" />
 /**
  * The service worker (field-guide restyle, 2026-10): installable and usable
- * offline, built by Serwist from this file at /serwist/sw.js.
+ * offline, built by Serwist from this file into public/sw.js after each build
+ * (scripts/build-sw.mjs), and served from there as a static file at /sw.js.
  *
  * What it keeps, and what it never keeps:
  *   - Public pages, images, fonts and the app's own code are cached as they are
