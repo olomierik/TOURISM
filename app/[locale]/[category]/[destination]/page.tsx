@@ -91,7 +91,25 @@ export async function generateMetadata({
   // a directory can say that an operator's own page cannot, and it is true —
   // it is the figure the page itself shows. Left off for a single listing,
   // where "compare 1 listing" promises a comparison that is not there.
-  const title = total > 1 ? t('comboTitle', { heading, count: total, year: planningYear() }) : heading;
+  //
+  // Restaurants and hotels get titles in the words people search, not the
+  // page heading (Search Console, 1-28 Nov 2026). "best restaurants in
+  // zanzibar" put /restaurants/zanzibar on page one — 522 impressions at
+  // position 7.9 — and earned no clicks under the title "Where to eat in
+  // Zanzibar", which does not contain the word searched for. The hotel pages'
+  // searches lead with "accommodation" ("mount kenya accommodation",
+  // "accommodation in serengeti national park") more often than "hotels". The
+  // on-page heading stays as it is; only the search result changes.
+  const year = planningYear();
+  const vars = { destination: destination.name, count: total, year };
+  const title =
+    total <= 1
+      ? heading
+      : category.key === 'restaurants'
+        ? t('comboTitleRestaurants', vars)
+        : category.key === 'hotels'
+          ? t('comboTitleHotels', vars)
+          : t('comboTitle', { heading, count: total, year });
 
   return {
     title,
@@ -99,11 +117,20 @@ export async function generateMetadata({
     // data dump in a search result — "4 businesses — Tour Guides, Ngorongoro
     // Crater." — because it was never written to be prose. A snippet is the
     // only copy most people see before deciding whether to click.
-    description: t('comboMeta', {
-      count: total,
-      category: category.name,
-      destination: destination.name,
-    }),
+    //
+    // The generic line ends "Free quotes · No booking fees · Local operators",
+    // which describes a tour operator. Under a restaurant or a hotel it read as
+    // a snippet written for some other page.
+    description:
+      category.key === 'restaurants'
+        ? t('comboMetaRestaurants', vars)
+        : category.key === 'hotels'
+          ? t('comboMetaHotels', vars)
+          : t('comboMeta', {
+              count: total,
+              category: category.name,
+              destination: destination.name,
+            }),
     // Both halves of this URL are translated (/it/safari/serengeti, not
     // /it/safaris/serengeti), so alternates come from the real per-locale pairs.
     alternates: localeAlternatesForCombo(
