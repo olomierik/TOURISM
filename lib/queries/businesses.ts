@@ -126,6 +126,12 @@ export type BusinessCard = {
 };
 
 export type DirectoryFilters = {
+  /**
+   * On a hotel, restaurant or car-hire page, list businesses that are also
+   * tagged as safari operators after the ones that are not — unless this page's
+   * category is the one they marked as primary. See demoteSafariOperators.
+   */
+  demoteSafariOperators?: boolean;
   q?: string;
   /** ISO-3166 alpha-2. The directory spans four countries now. */
   countryCode?: string;
@@ -346,6 +352,55 @@ function toCard(b: {
  * ≥3 photos first, then by review count". That is a ranking somebody can read
  * off the card and check, which is the point.
  */
+/**
+ * Real hotels first on a hotel page.
+ *
+ * Owners choose their own categories, and some tour operators tick "Hotels &
+ * Accommodation" beside "Safaris" (owner-claimed listings on /hotels/zanzibar
+ * and /hotels/mount-kenya, 30 Nov 2026). Their choice is kept — the listing
+ * stays on the page — but a traveller who opened a hotel page should meet the
+ * hotels before them.
+ *
+ * Within the page of results already fetched, a business that also holds the
+ * safaris category moves after the ones that do not, keeping each group's own
+ * order. A business whose primary category is this page's category is never
+ * moved: that is a lodge that also runs game drives, not an operator. Owner
+ * saves did not record a primary category until 30 Nov 2026, so most claimed
+ * listings have none and are judged by their tags alone.
+ *
+ * One extra read, for the ids on this page only, through the cached public
+ * client. If it fails the order is left as it was.
+ */
+async function demoteSafariOperators(
+  supabase: ReturnType<typeof createPublicClient>,
+  rows: Parameters<typeof toCard>[0][],
+  categoryId: string | undefined,
+): Promise<BusinessCard[]> {
+  const cards = rows.map(toCard);
+  if (!categoryId || rows.length < 2) return cards;
+
+  const { data, error } = await supabase
+    .from('business_categories')
+    .select('business_id, categories!inner (key)')
+    .in('business_id', rows.map((r) => r.id))
+    .eq('categories.key', 'safaris');
+  if (error) {
+    console.warn(`demoteSafariOperators: ${error.message}`);
+    return cards;
+  }
+
+  const operators = new Set((data ?? []).map((r) => r.business_id));
+  // `cat` is filtered to this page's category, so its is_primary says whether
+  // this category is the business's own primary one.
+  const primaryHere = (r: Parameters<typeof toCard>[0]) => (r.cat ?? []).some((c) => c.is_primary);
+  const demoted = (i: number) => operators.has(rows[i].id) && !primaryHere(rows[i]);
+
+  return [
+    ...cards.filter((_, i) => !demoted(i)),
+    ...cards.filter((_, i) => demoted(i)),
+  ];
+}
+
 export async function searchBusinesses(
   locale: Locale,
   filters: DirectoryFilters = {},
@@ -672,7 +727,10 @@ export async function searchBusinesses(
     console.warn(`searchBusinesses boost query error: ${boostedResult.error.message}`);
   }
 
-  const regular = (data as unknown as Parameters<typeof toCard>[0][] ?? []).map(toCard);
+  const rows = (data as unknown as Parameters<typeof toCard>[0][] ?? []);
+  const regular = filters.demoteSafariOperators
+    ? await demoteSafariOperators(supabase, rows, filters.categoryId)
+    : rows.map(toCard);
 
   // The two boosted passes can return the same business, so dedupe before
   // ordering or it would be pinned twice.

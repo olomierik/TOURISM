@@ -26,6 +26,7 @@ import { PlanningBrief } from '@/components/destination/planning-brief';
 import { ThingsToDo } from '@/components/destination/things-to-do';
 import { prerenderLocales } from '@/lib/prerender';
 import { getSupplement } from '@/lib/content/supplements';
+import { DEMOTES_OPERATORS } from '@/lib/directory/demote-operators';
 import { PostBody } from '@/components/blog/post-parts';
 
 type Params = { locale: Locale; category: string; destination: string };
@@ -184,6 +185,8 @@ export default async function ComboPage({ params }: { params: Promise<Params> })
       categoryId: category.id,
       destinationId: destination.id,
       perPage: 24,
+      // Hotels before the tour operators that also ticked "Hotels".
+      demoteSafariOperators: DEMOTES_OPERATORS.has(category.key),
     }),
     getPackagesForDestination(destination.id, p.locale, 3),
     // Guides about this destination, linked from the page that sells it. The

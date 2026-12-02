@@ -18,6 +18,7 @@ import { BusinessCard } from '@/components/cards/business-card';
 import { Breadcrumbs } from '@/components/layout/breadcrumbs';
 import { EndBand } from '@/components/home/sections';
 import { getSupplement } from '@/lib/content/supplements';
+import { DEMOTES_OPERATORS } from '@/lib/directory/demote-operators';
 import { PostBody } from '@/components/blog/post-parts';
 
 type Params = { locale: Locale; category: string };
@@ -95,7 +96,11 @@ export default async function CategoryPage({
   if (!category) notFound();
 
   const [{ items, total }, destinations, counts, tNav, tCommon, tDir] = await Promise.all([
-    searchBusinesses(locale, { categoryId: category.id, perPage: 12 }),
+    searchBusinesses(locale, {
+      categoryId: category.id,
+      perPage: 12,
+      demoteSafariOperators: DEMOTES_OPERATORS.has(category.key),
+    }),
     getDestinations(locale),
     getCategoryDestinationCounts(category.id),
     getTranslations('nav'),
