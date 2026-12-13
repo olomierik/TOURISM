@@ -39,6 +39,8 @@
     "db:seed:guides:de": "node scripts/seed-guides-de-market.mjs",
     "outreach:stage": "node scripts/stage-outreach.mjs",
     "outreach:send": "node scripts/send-outreach.mjs",
+    "outreach:remind:stage": "node scripts/stage-claim-reminders.mjs",
+    "outreach:remind:send": "node scripts/send-claim-reminders.mjs",
     "db:verify:outreach": "node scripts/verify-outreach.mjs",
     "db:seed:seasonality": "node scripts/seed-seasonality.mjs",
     "db:verify:content": "node scripts/verify-content.mjs",

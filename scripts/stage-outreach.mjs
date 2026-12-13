@@ -6,7 +6,7 @@ import {
   provenanceFor,
 } from '../lib/outreach/message.ts';
 import { domainMatches } from '../lib/claims/domain-match.ts';
-import { sourceOf } from '../lib/outreach/provenance.ts';
+import { sourceOf, sourceFromRegisters } from '../lib/outreach/provenance.ts';
 
 /**
  * Stages outreach drafts. Sends nothing.
@@ -57,7 +57,9 @@ try {
   // already staged or sent. The NOT EXISTS is what makes re-running this safe.
   const { rows } = await client.query(
     `select b.id, b.slug, b.name, b.email, b.website, b.country_code,
-            bt.description
+            bt.description,
+            (select coalesce(json_agg(json_build_object('register', r.register, 'listed', r.listed)), '[]'::json)
+               from business_registers r where r.business_id = b.id) as registers
        from businesses b
        left join business_translations bt
               on bt.business_id = b.id and bt.locale = 'en'
@@ -87,7 +89,7 @@ try {
       // description the importer wrote, the only honest options are to say
       // nothing or to guess — and guessing is what put "licensing records" in
       // front of 150 businesses whose data came off OpenStreetMap.
-      const source = sourceOf(b.description ?? '');
+      const source = sourceOf(b.description ?? '') ?? sourceFromRegisters(b.registers);
       if (!source) {
         unknown.push(b.slug);
         continue;
