@@ -52,6 +52,12 @@ export function provenanceFor(source: string | null | undefined): string {
       return 'the Uganda Tourism Board’s public register of licensed operators';
     case 'gmaps':
       return 'your public Google Maps business listing';
+    case 'tato':
+      return 'the public member list of the Tanzania Association of Tour Operators (TATO)';
+    case 'tlto':
+      return 'the public member directory of Tanzania Local Tour Operators (TLTO)';
+    case 'zato':
+      return 'the public member list of the Zanzibar Association of Tour Operators (ZATO)';
     case 'osm':
       // Two thirds of the directory came from here, and every one of those
       // drafts previously said 'licensing records' — which would have been the
@@ -117,6 +123,67 @@ export function bodyFor(input: OutreachInput): string {
     ...(unsubscribeUrl
       ? [``, `Or remove yourself in one click: ${unsubscribeUrl}`]
       : []),
+    ``,
+    `— Explore Tanzania`,
+    `https://www.exploretanzania.online`,
+  ].join('\n');
+}
+
+/**
+ * The reminder, for an operator who was sent the first message and has not
+ * claimed or asked to be removed. scripts/stage-claim-reminders.mjs, at most
+ * twice per business and at least 14 days apart.
+ *
+ * It keeps the first message's rules. It says again where the listing came
+ * from, because a reminder is often the first of the two that gets read. It
+ * puts removal above the claim link, and it promises no traffic. It adds only
+ * the date of the first message, so nobody has to search for it.
+ */
+export type ReminderInput = {
+  businessName: string;
+  claimUrl: string;
+  provenance: string;
+  instantVerify: boolean;
+  /** "2 November 2026": the day the first message went. */
+  firstSentOn: string;
+  /** 1 or 2. The second says plainly that it is the last. */
+  reminderNumber: number;
+  removalEmail: string;
+  unsubscribeUrl?: string;
+};
+
+export function reminderSubjectFor(businessName: string): string {
+  return `Your Explore Tanzania listing for ${businessName} is still unclaimed`;
+}
+
+export function reminderBodyFor(input: ReminderInput): string {
+  const { businessName, claimUrl, provenance, instantVerify, firstSentOn, reminderNumber,
+    removalEmail, unsubscribeUrl } = input;
+
+  const afterwards = instantVerify
+    ? `After that, signing in with any address at your own domain does the same.`
+    : `After that, we can confirm it by sending a short code to this address instead.`;
+  const last = reminderNumber >= 2
+    ? `This is the last time we will write about it. If we hear nothing, the listing simply stays as it is.`
+    : `We will write once more at most, and then not again.`;
+
+  return [
+    `Hello,`,
+    ``,
+    `On ${firstSentOn} we wrote to say that ${businessName} is listed on Explore Tanzania, a directory of East African tour operators, lodges and guides. We built the listing from ${provenance}. Nobody has claimed it yet, so we are writing once more in case the first message was missed.`,
+    ``,
+    `If you would rather not be listed, reply with "remove" and we will delete the listing and not write again.`,
+    ``,
+    `If you would like it, you can take control of it here:`,
+    ``,
+    `  ${claimUrl}`,
+    ``,
+    `The link was made for this address only. It works once, for ${CLAIM_INVITE_DAYS} days: open it, sign in or create an account, and the listing is yours, with no code to type. ${afterwards} Once it is yours, you can correct anything we got wrong, add photographs and choose the destinations you cover. It is free and stays free.`,
+    ``,
+    `The site is still new and we are not promising you bookings. ${last}`,
+    ``,
+    `Questions or corrections: ${removalEmail}`,
+    ...(unsubscribeUrl ? [``, `Or remove yourself in one click: ${unsubscribeUrl}`] : []),
     ``,
     `— Explore Tanzania`,
     `https://www.exploretanzania.online`,

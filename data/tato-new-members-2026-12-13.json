@@ -1,0 +1,509 @@
+{
+ "collectedOn": "2026-12-13",
+ "via": "the TATO member list (tatotz.org, mainland tour operators)",
+ "primarySources": [
+  "TATO member register"
+ ],
+ "note": "The 31 TATO mainland tour operator members not found in data/tanzania-operator-registers-2026-11-08.json or the Google Maps and OpenStreetMap seeds, matched by website domain and name. Public facts only, copied from each member's page on the association's site: name, town, business phone, business email and website. Where a member page could not be read, only the name and website from the list are kept. Several may still match an existing listing by phone or domain; the importer's dry run shows which.",
+ "count": 31,
+ "operators": [
+  {
+   "name": "SERENGETI UNFORGETTABLE SAFARIS COMPANY LIMITED",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "phone": "+255741179301",
+   "email": "info@serengetiunforgettablesafaris.com",
+   "website": "https://serengetiunforgettablesafaris.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/serengeti-unforgettable-safaris-company-limited/"
+  },
+  {
+   "name": "Travafrique Tours and Travel Tanzania Limited",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "phone": "+255621083857",
+   "email": "info@travafrique.com",
+   "website": "https://travafrique.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/travafrique-tours-and-travel-tanzania-limited/"
+  },
+  {
+   "name": "Nalemoru Experiental Travel Limited",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "phone": "+255743911186",
+   "email": "info@nalemoru.com",
+   "website": "https://www.nalemoru.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/nalemoru-experiental-travel-limited/"
+  },
+  {
+   "name": "Wildvanta Tours and Travel",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "phone": "+255667997977",
+   "email": "info@wildvantatours.com",
+   "website": "https://wildvantatours.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/wildvanta-tours-and-travel/"
+  },
+  {
+   "name": "Wildlife East Africa Ltd (255Uncharted)",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "phone": "+255762868355",
+   "email": "info@255uncharted.com",
+   "website": "https://255uncharted.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/wildlife-east-africa-ltd-255uncharted/"
+  },
+  {
+   "name": "Nile Safaris & Tours",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "phone": "+255795207207",
+   "email": "info@nilesafaristours.com",
+   "website": "https://www.nilesafaristours.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/nile-safaris-tours/"
+  },
+  {
+   "name": "WBB Tanzania Limited (Wander Beyond Boundaries)",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "phone": "+255755910336",
+   "email": "hi@wanderbeyondboundaries.com",
+   "website": "https://wanderbeyondboundaries.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/wbb-tanzania-limited-wander-beyond-boundaries/"
+  },
+  {
+   "name": "Chasing Dreams Safaris",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "phone": "+255652689173",
+   "email": "accounts@chasing-dreams-safaris.com",
+   "website": "https://www.chasingdreamssafaris.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/chasing-dreams-safaris/"
+  },
+  {
+   "name": "Tanzania Journeys",
+   "city": "Moshi, Tanzania",
+   "locality": "Moshi",
+   "countryCode": "TZ",
+   "phone": "+255272754296",
+   "email": "info@tanzaniajourneys.com",
+   "website": "https://www.tanzaniajourneys.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/tanzania-journeys/"
+  },
+  {
+   "name": "27 Africa Bucket List Wonders",
+   "city": "Marangu, Tanzania",
+   "locality": "Marangu",
+   "countryCode": "TZ",
+   "phone": "+33773387794",
+   "email": "info@africabucketlist.com",
+   "website": "https://africabucketlist.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/27-africa-bucket-list-wonders/"
+  },
+  {
+   "name": "Fondness Vacations",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "phone": "+255769567448",
+   "email": "info@fondnessvacations.com",
+   "website": "https://www.fondnessvacations.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/fondness-vacations/"
+  },
+  {
+   "name": "Infinity Safari Adventures",
+   "city": "Dar es Salaam, Tanzania",
+   "locality": "Dar es Salaam",
+   "countryCode": "TZ",
+   "phone": "+255766578614",
+   "email": "infinitysafariadventure@gmail.com",
+   "website": "https://www.infinitysafaris.co",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/infinity-safari-adventures/"
+  },
+  {
+   "name": "Rom & Dace Safaris",
+   "city": "Dar es Salaam, Tanzania",
+   "locality": "Dar es Salaam",
+   "countryCode": "TZ",
+   "phone": "+255754400593",
+   "website": "https://www.tanzaniatoursafari.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/rom-dace-safaris/"
+  },
+  {
+   "name": "Savanna Towers",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "phone": "+255745207799",
+   "email": "info@savannatowers.com",
+   "website": "https://www.savannatowers.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/savanna-towers/"
+  },
+  {
+   "name": "Fantastic Time Travel Tanzania",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "phone": "+255750970396",
+   "email": "info@fantastictimetravel.com",
+   "website": "https://fantastictimetravel.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/fantastic-time-travel-tanzania/"
+  },
+  {
+   "name": "Stan Tours & Safaris",
+   "city": "Dar es Salaam, Tanzania",
+   "locality": "Dar es Salaam",
+   "countryCode": "TZ",
+   "phone": "+255787632406",
+   "email": "info@stansafaris.com",
+   "website": "https://www.stansafaris.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/stan-safaris/"
+  },
+  {
+   "name": "D &G Guest safari LTD",
+   "countryCode": "TZ",
+   "website": "https://guestsafari.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13"
+  },
+  {
+   "name": "Kilimandscharo Active Tours (KAT)",
+   "city": "Moshi, Tanzania",
+   "locality": "Moshi",
+   "countryCode": "TZ",
+   "phone": "+255767895333",
+   "email": "info@kat-moshi.com",
+   "website": "https://www.kilimandscharo-safari.de",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/kilimandscharo-active-tours-kat/"
+  },
+  {
+   "name": "Maradawa Tours Company Limited",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "phone": "+34615406737",
+   "email": "info@maradawa.com",
+   "website": "https://maradawa.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/maradawa-tours-company-limited/"
+  },
+  {
+   "name": "Akondo Adventures",
+   "countryCode": "TZ",
+   "website": "https://akondoadventures.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13"
+  },
+  {
+   "name": "Wakali Safaris",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "phone": "+255738586109",
+   "email": "info@wakalisafaris.co.tz",
+   "website": "https://www.wakalisafaris.co.tz",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/wakali-company-limited-wakali-safaris/"
+  },
+  {
+   "name": "Nndeeafrika",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "phone": "+255782918187",
+   "email": "safari@nndeeafrika.co.tz",
+   "website": "https://www.nndeeafrika.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/nndeeafrika/"
+  },
+  {
+   "name": "Lemuta & Khaki Safaris",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "website": "https://lemutakhakisafaris.co.tz",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/lemuta-khaki-safaris/"
+  },
+  {
+   "name": "URTH EXPEDITION LIMITED",
+   "countryCode": "TZ",
+   "email": "info@urthsafari.com",
+   "website": "https://www.urthsafari.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/urth-expedition-limited/"
+  },
+  {
+   "name": "Thomson Safaris Ltd",
+   "countryCode": "TZ",
+   "email": "info@thomsonsafaris.com",
+   "website": "https://www.thomsonsafaris.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/thomson-safaris-ltd/"
+  },
+  {
+   "name": "MAASAI MAGIC SAFARI COMPANY LTD",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "email": "info@maasai-magic.com",
+   "website": "https://www.maasai-magic.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/maasai-magic-safari-company-ltd/"
+  },
+  {
+   "name": "Kilimanjaro Outfitters Limited",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "phone": "+255784294062",
+   "website": "https://www.kiliadventures.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/kilimanjaro-outfitters-limited/"
+  },
+  {
+   "name": "ET Investments Ltd",
+   "countryCode": "TZ",
+   "website": "https://www.tanzania-experience.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13"
+  },
+  {
+   "name": "Anderson's African Adventures Ltd",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "phone": "+255272506390",
+   "email": "info@andersons.co.za",
+   "website": "https://www.andersons.co.za",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/andersons-african-adventures-ltd/"
+  },
+  {
+   "name": "African Horizons Ltd",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "website": "https://www.africanhorizons.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/african-horizons-ltd/"
+  },
+  {
+   "name": "Africa Dream Safaris",
+   "city": "Arusha, Tanzania",
+   "locality": "Arusha",
+   "countryCode": "TZ",
+   "phone": "+255752225554",
+   "website": "https://www.africadreamsafaris.com",
+   "intents": [],
+   "activities": [],
+   "licenseFlags": [
+    "tato"
+   ],
+   "registerStatement": "Listed by TATO (checked 13 Dec 2026).",
+   "lastChecked": "2026-12-13",
+   "sourceUrl": "https://tatotz.org/portfolio/africa-dream-safaris/"
+  }
+ ]
+}

@@ -2,7 +2,7 @@ import 'server-only';
 
 import type { createAdminClient } from '@/lib/supabase/admin';
 import { subjectFor, bodyFor, provenanceFor } from '@/lib/outreach/message';
-import { sourceOf } from '@/lib/outreach/provenance';
+import { sourceOf, sourceFromRegisters } from '@/lib/outreach/provenance';
 import { unsubscribeUrl } from '@/lib/outreach/unsubscribe';
 import { domainMatches } from '@/lib/claims/domain-match';
 import {
@@ -114,7 +114,15 @@ export async function deliverOutreach(
     .eq('locale', 'en')
     .maybeSingle();
 
-  const source = sourceOf(translation?.description ?? '');
+  // Register imports carry no description; their association membership is
+  // the provenance (business_registers), and it names a list the operator can
+  // check rather than the vague default.
+  const { data: registers } = await admin
+    .from('business_registers')
+    .select('register, listed')
+    .eq('business_id', business.id);
+
+  const source = sourceOf(translation?.description ?? '') ?? sourceFromRegisters(registers);
 
   // Reuse an approved draft's wording if there is one — an admin may have
   // edited it — and otherwise compose the same message the stager would.
