@@ -113,7 +113,7 @@ export default async function AboutPage({ params }: { params: Promise<LocalePara
                 total: number.format(facts.operators),
               })}
             </p>
-            <p>{t('honestVerified', { verified: number.format(facts.verified) })}</p>
+            <p>{t('honestVerified', { verified: number.format(facts.verified), count: facts.verified })}</p>
           </div>
         </section>
 

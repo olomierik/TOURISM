@@ -2146,7 +2146,7 @@
     "howBody2": "That is where the {count} listings come from. Operators can claim theirs, correct it, add packages and answer enquiries. Paying moves them up in how enquiries are distributed. It does not let anybody buy a review, a rating, or a claim about their trips that is not true.",
     "honestTitle": "The part most directories leave out",
     "honestClaimed": "Of {total} listings, {claimed} have been claimed by the business they describe. The rest were compiled from public information and nobody at that company has confirmed a word of it. Details can be out of date and some of those businesses will have stopped trading. Check before you pay anyone.",
-    "honestVerified": "Verification is a separate and much narrower thing: {verified} listing carries a verified badge, which means we confirmed the person claiming it controls the business domain or email. It has never meant we inspected a vehicle or met a guide, and it should not be read that way.",
+    "honestVerified": "Verification is a separate and much narrower thing: {count, plural, one {{verified} listing carries} other {{verified} listings carry}} a verified badge, which means we confirmed the person claiming it controls the business domain or email. It has never meant we inspected a vehicle or met a guide, and it should not be read that way.",
     "principlesTitle": "What we will not do",
     "p1Title": "Publish a price nobody checked",
     "p1Body": "Every cost figure carries the year it was checked. Park fees are stated separately from day rates, because that portion is set by a government and identical for every operator — so a quote below it is not a better deal, it is a different trip with something removed.",

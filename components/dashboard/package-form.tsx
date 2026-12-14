@@ -202,7 +202,7 @@ export function PackageForm({
           </div>
           <div className="space-y-2">
             <Label htmlFor="maxGroupSize">{t('maxGroupSize')}</Label>
-            <Input id="maxGroupSize" name="maxGroupSize" type="number" min="1" defaultValue={pkg?.max_group_size ?? ''} />
+            <Input id="maxGroupSize" name="maxGroupSize" type="number" min="1" max="100" defaultValue={pkg?.max_group_size ?? ''} />
           </div>
         </div>
       </section>

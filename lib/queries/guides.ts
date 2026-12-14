@@ -208,6 +208,9 @@ export const getGuidesBySlugs = cache(async (locale: Locale, slugs: readonly str
     .select(SELECT_CARD)
     .eq('guide_translations.locale', contentLocale(locale))
     .in('guide_translations.slug', slugs as string[])
+    // Same filter as getGuides: without it the card's topic label takes
+    // whichever destination translation comes back first (often German).
+    .eq('destinations.destination_translations.locale', contentLocale(locale))
     .eq('status', 'published')
     .is('deleted_at', null);
   if (error) {

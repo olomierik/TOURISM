@@ -7,6 +7,17 @@ import { CURATED_PACKAGES } from '@/lib/queries/curated-fallbacks';
 import type { TripActivityValue, TripIntentValue } from '@/lib/taxonomy/trip';
 import { RATE_MARKUP_PERCENT, withMarkup } from '@/lib/pricing/markup';
 
+/**
+ * Above this a "group up to" figure is a typo or a placeholder (one listing
+ * showed "Up to 1000"), and printing it makes the whole card look made up.
+ * Hidden rather than corrected: the operator's real number is unknown.
+ */
+const MAX_PLAUSIBLE_GROUP_SIZE = 100;
+
+function plausibleGroupSize(n: number | null | undefined): number | null {
+  return n && n > 0 && n <= MAX_PLAUSIBLE_GROUP_SIZE ? n : null;
+}
+
 export type PackageCard = {
   id: string;
   slug: string;
@@ -120,7 +131,7 @@ function toCard(p: RawPackage, locale: Locale): PackageCard {
     coverImageUrl: safeImageUrl(p.cover_image_url),
     isFeatured: p.is_featured,
     isDemo: p.is_demo,
-    maxGroupSize: p.max_group_size,
+    maxGroupSize: plausibleGroupSize(p.max_group_size),
     comfortLevel: (p.comfort_level ?? null) as PackageCard['comfortLevel'],
     tourStyle: (p.tour_style ?? null) as PackageCard['tourStyle'],
     startCity: p.start_city ?? null,
@@ -488,7 +499,7 @@ export const getPackageBySlug = cache(async (slug: string, locale: Locale) => {
       ),
       currency: data.currency,
       priceUnit: data.price_unit,
-      maxGroupSize: data.max_group_size,
+      maxGroupSize: plausibleGroupSize(data.max_group_size),
       minTravelers: data.min_travelers,
       coverImageUrl: safeImageUrl(data.cover_image_url),
       isDemo: data.is_demo,
